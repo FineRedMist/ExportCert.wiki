@@ -2,10 +2,10 @@
 We have a number of tools we distribute internally that we want to ensure are signed (particularly ClickOnce applications).
 
 The goals were:
-Anyone on the team could build the tools (including ClickOnce tools) and publish them.
-No one on the team has to go through manual steps: they ought to be able to sync and build.
-No dialog popups during the build (such as passwords).
-No trust issues when using the tools--Certificates are trusted.
+1. Anyone on the team could build the tools (including ClickOnce tools) and publish them.
+2. No one on the team has to go through manual steps: they ought to be able to sync and build.
+3. No dialog popups during the build (such as passwords).
+4. No trust issues when using the tools--Certificates are trusted.
 
 Publishing ClickOnce applications requires strong name signing all assemblies as well as using a certificate to sign the ClickOnce manifest. We needed to get a certificate with both public and private keys to be able to do so.
 
@@ -20,40 +20,39 @@ We are running Windows Server 2012 R2 for our domain servers and Windows 8.1 for
 
 # Set Up Certificate Server
 On the Domain Controller:
-Go to Server Manager
-Manage
-Add Roles and Features
-Role-based or feature-based installation
-Select the current server
-Active Directory Certificate Services, including:
-Certificate Authority
-Certificate Enrollment Policy Web Service
-Certificate Enrollment Web Service
-Certificate Authority Web Enrollment
-Note that additional requirements will automatically be included, such as IIS.
-Finish the installation
+* Go to Server Manager
+* Manage
+* Add Roles and Features
+* Role-based or feature-based installation
+* Select the current server
+* Active Directory Certificate Services, including:
+** Certificate Authority
+** Certificate Enrollment Policy Web Service
+** Certificate Enrollment Web Service
+** Certificate Authority Web Enrollment
+** Note that additional requirements will automatically be included, such as IIS.
+* Finish the installation
 
 After installation and possibly reboot there will be a task to configure the Certificate Authority. Configure the server as an Enterprise CA. This will simplify requesting new certificates dramatically and enable functionality not available in the non-Enterprise scenario.
 
 Now let’s add the code signing template to the Certificate Authority.
-Start CertMgr.msc
-Click on “Certificate Templates”
-Action->New->Certificate Template to Issue
-Select “Code Signing”
-OK
+* Start CertMgr.msc
+* Click on “Certificate Templates”
+* Action->New->Certificate Template to Issue
+* Select “Code Signing”
+* OK
 
 # Generate the Certificate into Your Personal Certificate Store
 Included in this dir is the CodeSigningKeyRequest.inf file.
-Download it locally from (CodeSigningKeyRequest.inf on Google Drive)
-Start cmd.exe
-From the downloaded directory run:
-certreq -new  CodeSigningKeyRequest.inf CodeSigningKeyRequest.req
-certreq -submit  CodeSigningKeyRequest.re
-It should pop up a dialog to select a certificate authority. Select the second.
+* Start cmd.exe
+* From the downloaded directory run:
+* certreq -new  CodeSigningKeyRequest.inf CodeSigningKeyRequest.req
+* certreq -submit  CodeSigningKeyRequest.re
+     It should pop up a dialog to select a certificate authority. Select the second.
 
-A save dialog will appear. Save the file as a .cer in the same location as the .req file.
-certreq -accept CodeSigningKeyRequest.cer
-This will import the certificate into your personal certificate store with the private key.
+     A save dialog will appear. Save the file as a .cer in the same location as the .req file.
+* certreq -accept CodeSigningKeyRequest.cer
+     This will import the certificate into your personal certificate store with the private key.
 
 # Signing Assemblies
 ## Export the Certificate to a Strong Name Key (SNK) File
