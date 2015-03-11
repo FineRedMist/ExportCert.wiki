@@ -3,8 +3,11 @@ We have a number of tools we distribute internally that we want to ensure are si
 
 The goals were:
 1. Anyone on the team could build the tools (including ClickOnce tools) and publish them.
+
 2. No one on the team has to go through manual steps: they ought to be able to sync and build.
+
 3. No dialog popups during the build (such as passwords).
+
 4. No trust issues when using the tools--Certificates are trusted.
 
 Publishing ClickOnce applications requires strong name signing all assemblies as well as using a certificate to sign the ClickOnce manifest. We needed to get a certificate with both public and private keys to be able to do so.
